@@ -28,6 +28,14 @@ check "GET /health" 200 "$(status "$BASE_URL/health")"
 check "GET /posts" 200 "$(status "$BASE_URL/posts")"
 check "POST /posts without token" 401 \
   "$(status -X POST -H 'Content-Type: application/json' -d '{"title":"x"}' "$BASE_URL/posts")"
+
+check "POST /posts with wrong token" 401 \
+  "$(status -X POST \
+    -H "Authorization: Bearer wrong-test-token" \
+    -H 'Content-Type: application/json' \
+    -d '{"title":"Wrong token"}' \
+    "$BASE_URL/posts")"
+
 check "POST /posts with token" 201 \
   "$(status -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
     -d '{"title":"Hello from CI"}' "$BASE_URL/posts")"

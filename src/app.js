@@ -73,6 +73,10 @@ function createApp({ adminToken }) {
       if (typeof body.title !== 'string' || body.title.trim() === '') {
         return send(res, 400, { error: 'title is required' });
       }
+      // add new validation for title length
+      if (body.title.trim().length > 200) {
+        return send(res, 400, { error: 'title is too long' });
+      }
       const post = { id: nextId++, title: body.title.trim(), content: String(body.content ?? '') };
       posts.push(post);
       return send(res, 201, post);
